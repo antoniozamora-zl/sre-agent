@@ -1,0 +1,32 @@
+[
+  {
+    "id": "deploy-0047",
+    "service": "orders-db",
+    "commit": "a3f8c21",
+    "author": "dev-maria",
+    "message": "feat: add batch insert for bulk orders endpoint",
+    "deployed_at": "2026-07-16T07:45:00Z",
+    "files_changed": ["src/db/pool.py", "src/routes/bulk_orders.py", "config/db.yaml"],
+    "diff_summary": "+42 -3 across 3 files"
+  },
+  {
+    "id": "deploy-0046",
+    "service": "api-gateway",
+    "commit": "b7e2d90",
+    "author": "dev-carlos",
+    "message": "chore: bump rate limiter timeout to 30s",
+    "deployed_at": "2026-07-16T08:15:00Z",
+    "files_changed": ["config/gateway.yaml"],
+    "diff_summary": "+1 -1 across 1 file"
+  },
+  {
+    "id": "deploy-0045",
+    "service": "auth-service",
+    "commit": "c1d4e56",
+    "author": "dev-ana",
+    "message": "fix: token refresh race condition",
+    "deployed_at": "2026-07-14T14:30:00Z",
+    "files_changed": ["src/auth/token_manager.py"],
+    "diff_summary": "+8 -2 across 1 file"
+  }
+]

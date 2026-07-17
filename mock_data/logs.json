@@ -1,0 +1,15 @@
+[
+  {"ts": "2026-07-16T09:10:14Z", "service": "orders-db", "level": "WARN", "msg": "Connection pool at 85% capacity (85/100)"},
+  {"ts": "2026-07-16T09:10:45Z", "service": "orders-db", "level": "WARN", "msg": "Connection pool at 90% capacity (90/100)"},
+  {"ts": "2026-07-16T09:11:02Z", "service": "orders-db", "level": "ERROR", "msg": "Slow query detected: INSERT INTO orders_bulk VALUES (...) — 4200ms"},
+  {"ts": "2026-07-16T09:11:15Z", "service": "orders-db", "level": "WARN", "msg": "Connection pool at 95% capacity (95/100)"},
+  {"ts": "2026-07-16T09:11:30Z", "service": "api-gateway", "level": "ERROR", "msg": "Upstream timeout: orders-db did not respond within 2000ms"},
+  {"ts": "2026-07-16T09:12:00Z", "service": "orders-db", "level": "CRITICAL", "msg": "Connection pool EXHAUSTED: 98/100. New connections are being rejected."},
+  {"ts": "2026-07-16T09:12:05Z", "service": "orders-db", "level": "ERROR", "msg": "OperationalError: too many connections for role 'app_user'"},
+  {"ts": "2026-07-16T09:12:10Z", "service": "api-gateway", "level": "ERROR", "msg": "502 Bad Gateway — orders-db connection refused"},
+  {"ts": "2026-07-16T09:12:15Z", "service": "orders-db", "level": "ERROR", "msg": "Bulk insert holding 12 connections for batch transaction — not releasing"},
+  {"ts": "2026-07-16T09:12:30Z", "service": "api-gateway", "level": "ERROR", "msg": "Circuit breaker OPEN for orders-db — 50% error rate exceeded threshold"},
+  {"ts": "2026-07-16T09:13:00Z", "service": "orders-db", "level": "WARN", "msg": "Connection leak detected: 12 connections held >60s by bulk_orders.batch_insert()"},
+  {"ts": "2026-07-16T09:14:00Z", "service": "api-gateway", "level": "WARN", "msg": "Queueing requests to orders-db — circuit breaker still open"},
+  {"ts": "2026-07-16T09:15:00Z", "service": "api-gateway", "level": "WARN", "msg": "p99 latency alert: 2340ms (threshold: 2000ms)"}
+]

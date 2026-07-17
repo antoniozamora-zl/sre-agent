@@ -1,0 +1,56 @@
+{
+  "services": {
+    "api-gateway": {
+      "p99_latency_ms": 2340,
+      "p50_latency_ms": 120,
+      "error_rate_pct": 12.4,
+      "rps": 850,
+      "status": "degraded",
+      "last_deploy": "2026-07-16T08:15:00Z"
+    },
+    "auth-service": {
+      "p99_latency_ms": 45,
+      "p50_latency_ms": 12,
+      "error_rate_pct": 0.1,
+      "rps": 400,
+      "status": "healthy",
+      "last_deploy": "2026-07-14T14:30:00Z"
+    },
+    "orders-db": {
+      "p99_latency_ms": 8500,
+      "p50_latency_ms": 350,
+      "error_rate_pct": 35.2,
+      "rps": 200,
+      "status": "critical",
+      "active_connections": 98,
+      "max_connections": 100,
+      "pool_exhausted": true,
+      "last_deploy": "2026-07-16T07:45:00Z"
+    },
+    "cache-redis": {
+      "p99_latency_ms": 5,
+      "p50_latency_ms": 1,
+      "error_rate_pct": 0.0,
+      "rps": 1200,
+      "status": "healthy",
+      "hit_rate_pct": 94.2,
+      "last_deploy": "2026-07-10T09:00:00Z"
+    }
+  },
+  "alerts_active": [
+    {
+      "id": "ALT-4521",
+      "severity": "critical",
+      "service": "orders-db",
+      "message": "Connection pool exhausted: 98/100 connections in use",
+      "started_at": "2026-07-16T09:12:00Z"
+    },
+    {
+      "id": "ALT-4522",
+      "severity": "warning",
+      "service": "api-gateway",
+      "message": "p99 latency >2s for 15 minutes",
+      "started_at": "2026-07-16T09:15:00Z"
+    }
+  ]
+}

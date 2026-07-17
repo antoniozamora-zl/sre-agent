@@ -1,0 +1,62 @@
+diff --git a/src/db/pool.py b/src/db/pool.py
+index 1a2b3c4..5d6e7f8 100644
+--- a/src/db/pool.py
++++ b/src/db/pool.py
+@@ -15,6 +15,7 @@ class ConnectionPool:
+     def __init__(self, max_connections=100):
+         self.max_connections = max_connections
+         self.pool = []
++        self.bulk_pool = []  # separate pool for bulk ops — NOT BOUNDED
+
+     def get_connection(self):
+         if len(self.pool) >= self.max_connections:
+@@ -22,6 +23,14 @@ class ConnectionPool:
+         conn = self._create_connection()
+         self.pool.append(conn)
+         return conn
++
++    def get_bulk_connection(self):
++        """Get connection for bulk operations.
++        WARNING: uses main pool counter but no release on batch complete
++        """
++        conn = self._create_connection()
++        self.pool.append(conn)  # BUG: adds to main pool, never released
++        return conn
+
+diff --git a/src/routes/bulk_orders.py b/src/routes/bulk_orders.py
+index 9a8b7c6..3d2e1f0 100644
+--- a/src/routes/bulk_orders.py
++++ b/src/routes/bulk_orders.py
+@@ -1,5 +1,6 @@
+ from db.pool import ConnectionPool
++from db.pool import ConnectionPool
+
+ pool = ConnectionPool()
+
+@@ -10,3 +11,15 @@ async def create_order(order_data):
+     conn.execute("INSERT INTO orders VALUES (?)", order_data)
+     conn.commit()
+     pool.release(conn)
++
++async def batch_insert(orders: list):
++    """Bulk insert orders for efficiency."""
++    connections = []
++    for chunk in chunks(orders, 100):
++        conn = pool.get_bulk_connection()
++        connections.append(conn)
++        conn.execute_many("INSERT INTO orders VALUES (?)", chunk)
++    # NOTE: connections are committed but never released back to pool
++    for conn in connections:
++        conn.commit()
++    # missing: pool.release(conn) for each connection
+
+diff --git a/config/db.yaml b/config/db.yaml
+index abc1234..def5678 100644
+--- a/config/db.yaml
++++ b/config/db.yaml
+@@ -1,4 +1,4 @@
+ database:
+   host: db-primary.internal
+-  max_connections: 50
++  max_connections: 100
+   timeout: 5000
