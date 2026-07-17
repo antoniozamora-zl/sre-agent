@@ -154,7 +154,7 @@ def setup():
 
     # 2. Create vault + credential
     print("\n[2/3] Creando vault con credencial...")
-    vault = client.beta.vaults.create(name="sre-credentials")
+    vault = client.beta.vaults.create(display_name="sre-credentials")
     print(f"  Vault: {vault.id}")
 
     credential = client.beta.vaults.credentials.create(
